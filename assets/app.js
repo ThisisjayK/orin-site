@@ -1,4 +1,4 @@
-/* Orin site script: menu, header theme, scroll motion, FAQ, filters, slider, forms.
+/* Orin site script: menu, header theme, scroll motion, FAQ, filters, forms.
    Motion respects prefers-reduced-motion (CSS and the checks below). */
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -219,32 +219,6 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
     const f = b.dataset.filter;
     $$(".svc-list > li").forEach(li => { li.hidden = !(f === "all" || li.dataset.where === f); });
   }));
-})();
-
-/* ---------- before / after slider ---------- */
-(function () {
-  const ba = $("[data-ba]");
-  if (!ba) return;
-  const input = $("input", ba);
-  const set = v => ba.style.setProperty("--pos", v + "%");
-  input.addEventListener("input", () => set(input.value));
-  set(input.value);
-  if (reduce) return;
-  let touched = false;
-  ["pointerdown", "keydown", "input"].forEach(t => input.addEventListener(t, () => (touched = true), { once: true }));
-  const io = new IntersectionObserver(es => {
-    if (!es[0].isIntersecting) return;
-    io.disconnect();
-    const start = performance.now(), dur = 1800;
-    (function tick(now) {
-      if (touched) return;
-      const t = Math.min((now - start) / dur, 1);
-      const v = 50 + 24 * Math.sin(Math.PI * 2 * t);
-      input.value = v; set(v);
-      if (t < 1) requestAnimationFrame(tick); else { input.value = 50; set(50); }
-    })(start);
-  }, { threshold: 0.6 });
-  io.observe(ba);
 })();
 
 /* ---------- forms ---------- */
