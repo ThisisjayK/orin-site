@@ -90,12 +90,6 @@ body.scrolled .site-header{top:14px}
 .btn-ghost{background:transparent;color:var(--royal);box-shadow:inset 0 0 0 2px var(--royal)}
 .btn-ghost-light{background:transparent;color:var(--mist);box-shadow:inset 0 0 0 2px var(--mist)}
 .btn[disabled]{opacity:.7;cursor:progress}
-/* letter roll on hover (app.js splits the text; each letter slides up to its copy, 18ms apart) */
-.roll{display:inline-flex;height:1.2em;line-height:1.2;overflow:hidden;vertical-align:bottom}
-.rc{display:inline-block;position:relative;transition:transform .5s var(--ease-out);transition-delay:calc(var(--c,0) * 18ms)}
-.rc::after{content:attr(data-c);position:absolute;left:0;top:100%}
-.has-roll:hover .rc,.has-roll:focus-visible .rc,.show-card:hover .show-link .rc,.show-card:focus-visible .show-link .rc{transform:translateY(-100%)}
-
 /* ---------- hero ---------- */
 .hero,.page-hero{position:relative;background:var(--royal);color:var(--mist);overflow:hidden;isolation:isolate}
 .hero{min-height:100svh;display:flex;align-items:center;padding:200px 0 90px}
@@ -181,8 +175,8 @@ body.scrolled .site-header{top:14px}
 .section .lead{margin-top:20px}
 .statement-sec{padding-block:clamp(80px,12vw,180px)}
 .statement{font-size:clamp(1.9rem,1rem + 3.6vw,4.4rem);font-weight:800;line-height:1.1;letter-spacing:-.04em;max-width:26ch}
-.statement .w{display:inline-block;white-space:nowrap}
-.statement .ch{opacity:.15}
+[data-words] .w{display:inline-block;white-space:nowrap}
+[data-words] .ch{opacity:.15}
 .two-col{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:center}
 .two-col.even{grid-template-columns:1fr 1fr;align-items:stretch}
 
@@ -229,22 +223,38 @@ body.scrolled .site-header{top:14px}
 .steps-pin.pinned .pin-bar{display:block;height:4px;border-radius:2px;background:var(--mist-20);margin-top:clamp(32px,5vw,64px);overflow:hidden}
 .pin-bar span{display:block;height:100%;background:var(--mist);transform-origin:left;transform:scaleX(var(--sp,0))}
 
-/* home services: one large photo per service, alternating sides; the photo drifts with the scroll (--p from app.js) */
-.show{display:grid;gap:clamp(56px,8vw,128px);margin-top:clamp(40px,6vw,88px);list-style:none}
-.show-card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,5vw,88px);align-items:center;text-decoration:none}
-.show-item:nth-child(even) .show-media{order:2}
-.show-media{position:relative;margin:0;aspect-ratio:4/3;border-radius:clamp(28px,3vw,44px);overflow:hidden;background:var(--tint)}
-.show-media img{display:block;width:100%;height:100%;object-fit:cover;transform:translateY(calc((var(--p,.5) - .5) * -10%)) scale(1.14)}
-.show-badge{position:absolute;left:18px;bottom:18px;background:var(--mist);color:var(--royal);border-radius:999px;padding:7px 14px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.show-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.show-num{font-weight:800;font-size:.9rem;letter-spacing:.08em;font-variant-numeric:tabular-nums}
-.show-title{font-size:clamp(2.2rem,1rem + 3.6vw,4.4rem);letter-spacing:-.045em;line-height:1;margin:18px 0 14px}
-.show-copy p{font-size:clamp(1.02rem,.95rem + .3vw,1.2rem);max-width:28rem}
-.show-link{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:15px 26px;border-radius:999px;font-weight:800;box-shadow:inset 0 0 0 2px var(--royal);transition:background .3s var(--ease),color .3s var(--ease)}
-.show-link svg{transition:transform .25s var(--ease)}
-.show-card:hover .show-link,.show-card:focus-visible .show-link{background:var(--royal);color:var(--mist)}
-.show-card:hover .show-link svg{transform:translateX(4px)}
-.show-card:focus-visible{outline-offset:8px;border-radius:clamp(28px,3vw,44px)}
+/* home services (modelled on the founder's reference video). Base layout, used on phones, for reduced motion and
+   without JS: each service shows its own photo above its text. On desktop with motion, the square photo holds still
+   on the left while the text scrolls past on the right; photo i grows out of the centre of photo i-1 as item i
+   arrives (--p from app.js), over a blurred, darkened copy of the photo. */
+.ss{position:relative;margin:clamp(40px,6vw,88px) 10px 0;border-radius:clamp(24px,3vw,44px);background:#041450;color:var(--mist);overflow:clip}
+.ss :focus-visible{outline-color:var(--mist)}
+.ss-stage{display:none}
+.ss-list{list-style:none;position:relative;padding:clamp(48px,7vw,96px) var(--gutter);display:grid;gap:clamp(56px,8vw,96px)}
+.ss-item{display:flex;flex-direction:column;align-items:flex-start}
+.ss-photo{position:relative;margin:0 0 28px;width:100%;aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:var(--mist-12)}
+.ss-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.ss-badge{position:absolute;left:16px;bottom:16px;background:var(--mist);color:var(--royal);border-radius:999px;padding:7px 14px;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ss-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ss-num{font-weight:800;font-size:.9rem;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.ss .tag.park{background:var(--mist-20);color:var(--mist)}
+.ss-title{font-size:clamp(2.4rem,1rem + 4.4vw,5.4rem);letter-spacing:-.05em;line-height:.98;margin:20px 0 16px}
+.ss-lead{font-size:clamp(1.02rem,.95rem + .3vw,1.2rem);max-width:30rem}
+.ss .btn{margin-top:30px}
+@media (min-width:861px) and (prefers-reduced-motion:no-preference){
+  .js .ss-stage{display:block;position:sticky;top:0;height:100svh;overflow:hidden}
+  .js .ss-list{margin-top:-100svh;padding:0 var(--gutter) 0 55%;gap:0}
+  .js .ss-item{min-height:100svh;justify-content:center}
+  .js .ss-photo{display:none}
+  .ss-bg,.ss-bg .ss-layer{position:absolute;inset:0}
+  .ss-bg .ss-layer{width:100%;height:100%;object-fit:cover;filter:blur(32px);transform:scale(1.2);opacity:var(--p,0)}
+  .ss-bg .ss-l0{opacity:1}
+  .ss-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,20,80,.42),rgba(4,20,80,.74) 60%)}
+  .ss-frame{position:absolute;left:9%;top:50%;width:min(34vw,64svh);aspect-ratio:1;transform:translateY(-50%);border-radius:clamp(20px,2vw,32px);overflow:hidden;box-shadow:0 40px 90px rgba(3,18,72,.5)}
+  .ss-frame .ss-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(calc((1 - var(--p,0)) * 50%) round 14px)}
+  .ss-frame .ss-l0{clip-path:none}
+  .ss-frame .ss-badge{z-index:1}
+}
 
 /* home hero eases back and the headline lifts as you scroll away (--p, mode "exit") */
 .home-hero{transform:scale(calc(1 - var(--p,0) * .06));transform-origin:50% 0}
@@ -398,8 +408,6 @@ h2.split.lines-in .ln-i{opacity:1;transform:none}
 @media (max-width:860px){
   .pin-steps{grid-template-columns:1fr}
   .steps-pin.pinned .pin-step{grid-template-columns:1fr;gap:8px}
-  .show-card{grid-template-columns:1fr;gap:24px}
-  .show-item:nth-child(even) .show-media{order:0}
   .team,.two-col.even{grid-template-columns:1fr}
 }
 @media (max-width:640px){
@@ -426,7 +434,7 @@ h2.split.lines-in .ln-i{opacity:1;transform:none}
   .glow,.marquee .track{animation:none}
   .hh-sweep{display:none}
   .marquee .track{flex-wrap:wrap;width:auto;justify-content:center}
-  .statement .ch{opacity:1}
+  [data-words] .ch{opacity:1}
   h2.split .ln-i{opacity:1;transform:none;transition:none}
   .js .panel:not(.is-in){transform:none;opacity:1}
   .js .panel:not(.is-in){border-radius:clamp(32px,5vw,64px)}
@@ -436,7 +444,6 @@ h2.split.lines-in .ln-i{opacity:1;transform:none}
   .svc,.tile,.area-chips li,.btn,.faq-a,.panel,.site-header,.status,.drop,.sub,.scrim,.menu-btn .grid,.menu-btn .x{transition:none}
   .svc:hover{transform:none}
   .home-hero,.hh-title,.foot-tag{transform:none}
-  .show-media img{transform:scale(1.04)}
 }
 @media (prefers-reduced-transparency:reduce){
   .site-header[data-theme=dark] .bar{background:var(--royal);-webkit-backdrop-filter:none;backdrop-filter:none}

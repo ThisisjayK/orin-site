@@ -93,12 +93,10 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   }, 2400);
 })();
 
-/* ---------- scroll-scrubbed statement: letters light up (Vantra-style) ----------
+/* ---------- scroll-scrubbed text: letters light up (Vantra-style; the statement and the home service titles) ----------
    Each letter starts at 15% opacity. Scroll progress is smoothed (about 0.8s of lag, like
    GSAP scrub:0.8) and drives a soft wave of letters from 15% to 100%. */
-(function () {
-  const p = $("[data-words]");
-  if (!p) return;
+$$("[data-words]").forEach(p => {
   const text = p.textContent.trim();
   p.setAttribute("aria-label", text);
   p.innerHTML = text.split(/\s+/).map(w =>
@@ -121,7 +119,7 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
     }
   };
   const frame = now => {
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    const dt = Math.min(0.1, Math.max(0, now - last) / 1000); last = now;
     shown += (target - shown) * (1 - Math.exp(-dt / 0.27));
     if (Math.abs(target - shown) < 0.0005) shown = target;
     paint();
@@ -131,7 +129,7 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   window.addEventListener("scroll", kick, { passive: true });
   window.addEventListener("resize", kick);
   measure(); shown = target; paint();
-})();
+});
 
 /* ---------- scroll-scrubbed elements: [data-scrub] gets a smoothed --p from 0 to 1 ----------
    "through" (default): 0 when the top enters at the bottom, 1 when the bottom leaves at the top.
@@ -141,7 +139,9 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 (function () {
   const els = $$("[data-scrub]");
   if (!els.length || reduce) return;
-  const items = els.map(el => ({ el, mode: el.dataset.scrub || "through", target: 0, shown: 0 }));
+  // data-scrub-to="selector" writes --p onto those elements instead (the home services photo layers)
+  const items = els.map(el => ({ el, out: el.dataset.scrubTo ? $$(el.dataset.scrubTo) : [el], mode: el.dataset.scrub || "through", target: 0, shown: 0 }));
+  const write = it => it.out.forEach(o => o.style.setProperty("--p", it.shown.toFixed(4)));
   const clamp = v => Math.min(1, Math.max(0, v));
   let last = performance.now(), raf = 0;
   const measure = () => {
@@ -154,19 +154,19 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
     });
   };
   const frame = now => {
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    const dt = Math.min(0.1, Math.max(0, now - last) / 1000); last = now;
     let moving = false;
     items.forEach(it => {
       it.shown += (it.target - it.shown) * (1 - Math.exp(-dt / 0.05));
       if (Math.abs(it.target - it.shown) < 0.0005) it.shown = it.target; else moving = true;
-      it.el.style.setProperty("--p", it.shown.toFixed(4));
+      write(it);
     });
     raf = moving ? requestAnimationFrame(frame) : 0;
   };
   const kick = () => { measure(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   window.addEventListener("scroll", kick, { passive: true });
   window.addEventListener("resize", kick);
-  measure(); items.forEach(it => { it.shown = it.target; it.el.style.setProperty("--p", it.target.toFixed(4)); });
+  measure(); items.forEach(it => { it.shown = it.target; write(it); });
 })();
 
 /* ---------- pinned steps: the section holds still while scrolling moves through 01 / 03 ----------
@@ -222,24 +222,6 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
       clearTimeout(t);
       t = setTimeout(() => { if (window.innerWidth !== w) { w = window.innerWidth; run(); } }, 200);
     });
-  });
-})();
-
-/* ---------- button letters roll on hover (Forge-style): each letter slides up to a copy of itself, staggered ----------
-   Screen readers get the plain text; the letters are hidden from them. Skipped for reduced motion and touch-only screens. */
-(function () {
-  if (reduce || !window.matchMedia("(hover: hover)").matches) return;
-  $$(".btn, .show-link").forEach(el => {
-    const node = Array.from(el.childNodes).find(n => n.nodeType === 3 && n.textContent.trim());
-    if (!node) return;
-    const text = node.textContent.trim();
-    const wrap = document.createElement("span");
-    wrap.innerHTML = `<span class="sr-only">${text}</span><span class="roll" aria-hidden="true">${Array.from(text).map((c, i) => {
-      const ch = c === " " ? "&nbsp;" : c;
-      return `<span class="rc" style="--c:${i}" data-c="${c === " " ? " " : c}">${ch}</span>`;
-    }).join("")}</span>`;
-    el.replaceChild(wrap, node);
-    el.classList.add("has-roll");
   });
 })();
 
