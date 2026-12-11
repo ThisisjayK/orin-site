@@ -133,6 +133,65 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   measure(); shown = target; paint();
 })();
 
+/* ---------- scroll-scrubbed elements: [data-scrub] gets a smoothed --p from 0 to 1 ----------
+   "through" (default): 0 when the top enters at the bottom, 1 when the bottom leaves at the top.
+   "exit": 0 while the top is at the top of the screen, 1 when the element has scrolled away.
+   "enter": 0 when the top enters at the bottom, 1 when the top is 20% from the top.
+   CSS decides what --p moves. Smoothing is about 0.15s, like GSAP scrub:0.2. */
+(function () {
+  const els = $$("[data-scrub]");
+  if (!els.length || reduce) return;
+  const items = els.map(el => ({ el, mode: el.dataset.scrub || "through", target: 0, shown: 0 }));
+  const clamp = v => Math.min(1, Math.max(0, v));
+  let last = performance.now(), raf = 0;
+  const measure = () => {
+    const vh = window.innerHeight;
+    items.forEach(it => {
+      const r = it.el.getBoundingClientRect();
+      it.target = clamp(it.mode === "exit" ? -r.top / r.height
+        : it.mode === "enter" ? (vh - r.top) / (vh * 0.8)
+        : (vh - r.top) / (vh + r.height));
+    });
+  };
+  const frame = now => {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    let moving = false;
+    items.forEach(it => {
+      it.shown += (it.target - it.shown) * (1 - Math.exp(-dt / 0.05));
+      if (Math.abs(it.target - it.shown) < 0.0005) it.shown = it.target; else moving = true;
+      it.el.style.setProperty("--p", it.shown.toFixed(4));
+    });
+    raf = moving ? requestAnimationFrame(frame) : 0;
+  };
+  const kick = () => { measure(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  window.addEventListener("scroll", kick, { passive: true });
+  window.addEventListener("resize", kick);
+  measure(); items.forEach(it => { it.shown = it.target; it.el.style.setProperty("--p", it.target.toFixed(4)); });
+})();
+
+/* ---------- pinned steps: the section holds still while scrolling moves through 01 / 03 ----------
+   Without JS or with reduced motion, the steps simply show side by side. */
+(function () {
+  const sec = $("[data-pin]");
+  if (!sec || reduce) return;
+  const steps = $$(".pin-step", sec), cur = $(".pin-cur", sec), n = steps.length;
+  sec.classList.add("pinned");
+  let active = -1;
+  const update = () => {
+    const r = sec.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
+    sec.style.setProperty("--sp", p.toFixed(4));
+    const a = Math.min(n - 1, Math.floor(p * n));
+    if (a === active) return;
+    active = a;
+    steps.forEach((s, i) => s.classList.toggle("on", i === a));
+    cur.textContent = String(a + 1).padStart(2, "0");
+  };
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+})();
+
 /* ---------- headline line reveals (all pages): lines rise out of a mask, 0.45s power2.inOut, staggered ---------- */
 (function () {
   if (reduce || !("IntersectionObserver" in window)) return;
@@ -163,6 +222,24 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
       clearTimeout(t);
       t = setTimeout(() => { if (window.innerWidth !== w) { w = window.innerWidth; run(); } }, 200);
     });
+  });
+})();
+
+/* ---------- button letters roll on hover (Forge-style): each letter slides up to a copy of itself, staggered ----------
+   Screen readers get the plain text; the letters are hidden from them. Skipped for reduced motion and touch-only screens. */
+(function () {
+  if (reduce || !window.matchMedia("(hover: hover)").matches) return;
+  $$(".btn, .show-link").forEach(el => {
+    const node = Array.from(el.childNodes).find(n => n.nodeType === 3 && n.textContent.trim());
+    if (!node) return;
+    const text = node.textContent.trim();
+    const wrap = document.createElement("span");
+    wrap.innerHTML = `<span class="sr-only">${text}</span><span class="roll" aria-hidden="true">${Array.from(text).map((c, i) => {
+      const ch = c === " " ? "&nbsp;" : c;
+      return `<span class="rc" style="--c:${i}" data-c="${c === " " ? " " : c}">${ch}</span>`;
+    }).join("")}</span>`;
+    el.replaceChild(wrap, node);
+    el.classList.add("has-roll");
   });
 })();
 

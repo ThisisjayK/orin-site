@@ -20,7 +20,7 @@
   <div class="nav-card">
     <div class="bar">
       <a class="logo" href="index.html" aria-label="Orin home">Orin</a>
-      <span class="pill-text">Car care personalized for you</span>
+      <span class="pill-text">Car care, done properly.</span>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="x" aria-hidden="true"></span></button>
     </div>
     <nav class="drop" id="menu" aria-label="Menu"><div class="drop-in">
@@ -33,7 +33,7 @@
 
 <main id="main">
 
-<section class="home-hero on-royal" data-hero>
+<section class="home-hero on-royal" data-hero data-scrub="exit">
   <div class="hh-bg" aria-hidden="true"></div>
   <span class="hh-orb" aria-hidden="true"></span><span class="hh-sweep" aria-hidden="true"></span>
   <div class="hh-shade" aria-hidden="true"></div>
@@ -54,54 +54,77 @@
   <p class="eyebrow" data-reveal style="--d:0">Services</p>
   <h2 data-reveal style="--d:1">Six services. One standard.</h2>
   <p class="lead" data-reveal style="--d:2">Light jobs happen where you park. Coatings need a clean, controlled space, so those happen at ours.</p>
-  <ul class="svc-list">
-    <li data-where="park" data-reveal style="--d:0"><a class="svc" href="services/interior-cleaning.html">
-      <span class="num" aria-hidden="true">01</span>
-      <span class="svc-main"><span class="svc-title">Interior cleaning</span><span class="svc-desc">A thorough clean of the cabin, seats, mats and surfaces.</span></span>
-      <span class="tag park">At your parking spot</span>
-      <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <ol class="show">
+    <li class="show-item" data-scrub data-reveal style="--d:0"><a class="show-card" href="services/interior-cleaning.html">
+      <figure class="show-media"><img src="assets/img/interior-car.jpg" alt="Green sedan with doors open, steam rising from the back seat, an extractor vacuum and cleaning kit beside it" loading="lazy" width="1200" height="900"><span class="show-badge">Illustration</span></figure>
+      <div class="show-copy">
+        <div class="show-meta"><span class="show-num">01 / 06</span><span class="tag park">At your parking spot</span></div>
+        <h3 class="show-title">Interior cleaning</h3>
+        <p>A thorough clean of the cabin, seats, mats and surfaces.</p>
+        <span class="show-link">See the service <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
     </a></li>
-    <li data-where="park" data-reveal style="--d:1"><a class="svc" href="services/headlight-care.html">
-      <span class="num" aria-hidden="true">02</span>
-      <span class="svc-main"><span class="svc-title">Headlight care</span><span class="svc-desc">Remove haze and yellowing, then protect the surface.</span></span>
-      <span class="tag park">At your parking spot</span>
-      <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <li class="show-item" data-scrub data-reveal style="--d:0"><a class="show-card" href="services/headlight-care.html">
+      <figure class="show-media"><img src="assets/img/headlight-after.jpg" alt="Clear, glossy headlight after restoration" loading="lazy" width="1200" height="900"><span class="show-badge">Illustration</span></figure>
+      <div class="show-copy">
+        <div class="show-meta"><span class="show-num">02 / 06</span><span class="tag park">At your parking spot</span></div>
+        <h3 class="show-title">Headlight care</h3>
+        <p>Remove haze and yellowing, then protect the surface.</p>
+        <span class="show-link">See the service <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
     </a></li>
-    <li data-where="work" data-reveal style="--d:2"><a class="svc" href="services/teflon-coating.html">
-      <span class="num" aria-hidden="true">03</span>
-      <span class="svc-main"><span class="svc-title">Teflon coating</span><span class="svc-desc">A protective coat for shine and easier cleaning.</span></span>
-      <span class="tag work">At our work space</span>
-      <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <li class="show-item" data-scrub data-reveal style="--d:0"><a class="show-card" href="services/teflon-coating.html">
+      <figure class="show-media"><img src="assets/img/teflon-bonnet.jpg" alt="Water beading on a coated bonnet under a heat lamp" loading="lazy" width="1200" height="900"><span class="show-badge">Illustration</span></figure>
+      <div class="show-copy">
+        <div class="show-meta"><span class="show-num">03 / 06</span><span class="tag work">At our work space</span></div>
+        <h3 class="show-title">Teflon coating</h3>
+        <p>A protective coat for shine and easier cleaning.</p>
+        <span class="show-link">See the service <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
     </a></li>
-    <li data-where="work" data-reveal style="--d:3"><a class="svc" href="services/ceramic-coating.html">
-      <span class="num" aria-hidden="true">04</span>
-      <span class="svc-main"><span class="svc-title">Ceramic coating</span><span class="svc-desc">Longer-lasting paint protection, with proper curing time.</span></span>
-      <span class="tag work">At our work space</span>
-      <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <li class="show-item" data-scrub data-reveal style="--d:0"><a class="show-card" href="services/ceramic-coating.html">
+      <figure class="show-media"><img src="assets/img/ceramic-car.jpg" alt="Green sedan with a glossy finish next to a polisher and a work light" loading="lazy" width="1200" height="900"><span class="show-badge">Illustration</span></figure>
+      <div class="show-copy">
+        <div class="show-meta"><span class="show-num">04 / 06</span><span class="tag work">At our work space</span></div>
+        <h3 class="show-title">Ceramic coating</h3>
+        <p>Longer-lasting paint protection, with proper curing time.</p>
+        <span class="show-link">See the service <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
     </a></li>
-    <li data-where="work" data-reveal style="--d:4"><a class="svc" href="services/anti-rust-coating.html">
-      <span class="num" aria-hidden="true">05</span>
-      <span class="svc-main"><span class="svc-title">Anti-rust coating</span><span class="svc-desc">Underbody protection. We'll tell you if your car doesn't need it.</span></span>
-      <span class="tag work">At our work space</span>
-      <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <li class="show-item" data-scrub data-reveal style="--d:0"><a class="show-card" href="services/anti-rust-coating.html">
+      <figure class="show-media"><img src="assets/img/anti-rust-after.jpg" alt="Car on a lift, underbody evenly coated black after the anti-rust coating" loading="lazy" width="1200" height="900"><span class="show-badge">Illustration</span></figure>
+      <div class="show-copy">
+        <div class="show-meta"><span class="show-num">05 / 06</span><span class="tag work">At our work space</span></div>
+        <h3 class="show-title">Anti-rust coating</h3>
+        <p>Underbody protection. We'll tell you if your car doesn't need it.</p>
+        <span class="show-link">See the service <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
     </a></li>
-    <li data-where="work" data-reveal style="--d:5"><a class="svc" href="services/rat-protection.html">
-      <span class="num" aria-hidden="true">06</span>
-      <span class="svc-main"><span class="svc-title">Rat protection</span><span class="svc-desc">Protection for the engine bay and wiring against rodents.</span></span>
-      <span class="tag work">At our work space</span>
-      <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a></li></ul>
+    <li class="show-item" data-scrub data-reveal style="--d:0"><a class="show-card" href="services/rat-protection.html">
+      <figure class="show-media"><img src="assets/img/rat-car.jpg" alt="Green sedan with the bonnet up and wire mesh fitted over engine parts, with mesh rolls and tools on a trolley" loading="lazy" width="1200" height="900"><span class="show-badge">Illustration</span></figure>
+      <div class="show-copy">
+        <div class="show-meta"><span class="show-num">06 / 06</span><span class="tag work">At our work space</span></div>
+        <h3 class="show-title">Rat protection</h3>
+        <p>Protection for the engine bay and wiring against rodents.</p>
+        <span class="show-link">See the service <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+    </a></li></ol>
 </div></section>
 
-<section class="section tight" id="how"><div class="container"><div class="panel on-royal">
-  <p class="eyebrow" data-reveal style="--d:0">How it works</p>
-  <h2 data-reveal style="--d:1">Simple from start to finish.</h2>
-  <div class="steps">
-    <div class="step" data-reveal style="--d:0"><span class="big-num" aria-hidden="true">1</span><h3>Tell us your car</h3><p>Share your model and area. We recommend only what makes sense.</p></div>
-    <div class="step" data-reveal style="--d:1"><span class="big-num" aria-hidden="true">2</span><h3>Get a clear quote</h3><p>See what's included before anything starts.</p></div>
-    <div class="step" data-reveal style="--d:2"><span class="big-num" aria-hidden="true">3</span><h3>We do the work</h3><p>At your spot or ours. You get photos when it's done.</p></div>
-  </div>
-</div></div></section>
+<section class="section tight"><div class="steps-pin" id="how" data-pin style="--n:3">
+  <div class="steps-stick on-royal"><div class="container">
+    <div class="pin-head">
+      <div><p class="eyebrow" data-reveal style="--d:0">How it works</p><h2 data-reveal style="--d:1">Simple from start to finish.</h2></div>
+      <p class="pin-count" aria-hidden="true"><span class="pin-cur">01</span> / 03</p>
+    </div>
+    <ol class="pin-steps">
+      <li class="pin-step on"><span class="big-num" aria-hidden="true">01</span><div><h3>Tell us your car</h3><p>Share your model and area. We recommend only what makes sense.</p></div></li>
+      <li class="pin-step"><span class="big-num" aria-hidden="true">02</span><div><h3>Get a clear quote</h3><p>See what's included before anything starts.</p></div></li>
+      <li class="pin-step"><span class="big-num" aria-hidden="true">03</span><div><h3>We do the work</h3><p>At your spot or ours. You get photos when it's done.</p></div></li>
+    </ol>
+    <div class="pin-bar" aria-hidden="true"><span></span></div>
+  </div></div>
+</div></section>
 
 <section class="section tight"><div class="container">
   <p class="eyebrow" data-reveal style="--d:0">Proof</p>
@@ -168,6 +191,10 @@
 
 <footer class="site-footer on-royal">
   <div class="container">
+    <div class="foot-close" data-scrub="enter">
+      <p class="foot-tag">Car care, done properly.</p>
+      <a class="btn btn-light" href="index.html#join">Get early access <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
     <div class="foot-top">
       <div class="foot-brand"><a class="logo" href="index.html">Orin</a><p>Interior care at your parking spot. Coatings at our work space. Photos of every job.</p></div>
       <div><h2 class="foot-h">Services</h2><ul><li><a href="services/interior-cleaning.html">Interior cleaning</a></li><li><a href="services/headlight-care.html">Headlight care</a></li><li><a href="services/teflon-coating.html">Teflon coating</a></li><li><a href="services/ceramic-coating.html">Ceramic coating</a></li><li><a href="services/anti-rust-coating.html">Anti-rust coating</a></li><li><a href="services/rat-protection.html">Rat protection</a></li></ul></div><div><h2 class="foot-h">Company</h2><ul><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h2 class="foot-h">Legal</h2><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
