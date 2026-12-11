@@ -292,27 +292,22 @@ $$("form[data-form]").forEach(form => {
   const msg = $(".msg", form);
   const show = (k, t) => { msg.className = "msg " + k; msg.textContent = t; };
 
-  $$(".chip", form).forEach(c => c.addEventListener("click", () => c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true"))));
-
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const d = new FormData(form);
     if (d.get("website")) return;                                   // spam trap
     const name = (d.get("name") || "").trim();
     const digits = (d.get("phone") || "").replace(/[\s\-+]/g, "").replace(/^91/, "");
-    const car = (d.get("car") || "").trim();
     const area = d.get("area") || "";
     const message = (d.get("message") || "").trim();
 
     if (!name) return show("err", "Please enter your name.");
     if (!/^[6-9]\d{9}$/.test(digits)) return show("err", "Please enter a valid 10-digit Indian mobile number.");
-    if (kind === "waitlist" && (!car || !area)) return show("err", "Please fill in your car and area.");
     if (kind === "contact" && !message) return show("err", "Please write a short message.");
     if (!form.consent.checked) return show("err", "Please tick the consent box so we can contact you.");
     if (!FORM_ENDPOINT) return show("err", "This form isn't connected yet, so nothing was saved. (Site owner: set FORM_ENDPOINT in assets/app.js.)");
 
-    const interests = $$('.chip[aria-pressed="true"]', form).map(c => c.textContent.trim()).join(", ");
-    const payload = { type: kind, name, phone: digits, car, area, interests, topic: d.get("topic") || "", message,
+    const payload = { type: kind, name, phone: digits, area, topic: d.get("topic") || "", message,
       source: document.referrer || "direct", submitted_at: new Date().toISOString() };
 
     const btn = $("button[type=submit]", form);
@@ -323,8 +318,7 @@ $$("form[data-form]").forEach(form => {
       if (!res.ok) throw new Error("bad status " + res.status);
       if (FORM_TYPE === "apps-script") { const r = await res.json(); if (!r.ok) throw new Error("rejected: " + r.message); }
       form.reset();
-      $$(".chip", form).forEach(c => c.setAttribute("aria-pressed", "false"));
-      show("ok", kind === "contact" ? "Thanks. We'll get back to you soon." : "You're on the list. We'll contact you when we start in your area.");
+      show("ok", "Thanks. We'll get back to you soon.");
     } catch (err) {
       show("err", "Something went wrong and your details were not saved. Please try again in a moment.");
     } finally { btn.disabled = false; }
